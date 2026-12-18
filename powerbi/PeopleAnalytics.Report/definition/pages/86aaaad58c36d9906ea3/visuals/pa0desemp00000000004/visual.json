@@ -1,0 +1,228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "pa0desemp00000000004",
+  "position": {
+    "x": 968.0,
+    "y": 642,
+    "z": 5,
+    "height": 418,
+    "width": 932.0,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RH"
+                    }
+                  },
+                  "Property": "PerformanceScore"
+                }
+              },
+              "queryRef": "RH.PerformanceScore",
+              "nativeQueryRef": "PerformanceScore",
+              "displayName": "Desempenho"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RH"
+                    }
+                  },
+                  "Property": "Total Funcionários"
+                }
+              },
+              "queryRef": "RH.Total Funcionários",
+              "nativeQueryRef": "Total Funcionários",
+              "displayName": "Pessoas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RH"
+                    }
+                  },
+                  "Property": "Média de Atrasos (30d)"
+                }
+              },
+              "queryRef": "RH.Média de Atrasos (30d)",
+              "nativeQueryRef": "Média de Atrasos (30d)",
+              "displayName": "Atrasos (30 dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RH"
+                    }
+                  },
+                  "Property": "Média de Faltas"
+                }
+              },
+              "queryRef": "RH.Média de Faltas",
+              "nativeQueryRef": "Média de Faltas",
+              "displayName": "Faltas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RH"
+                    }
+                  },
+                  "Property": "Engajamento Médio"
+                }
+              },
+              "queryRef": "RH.Engajamento Médio",
+              "nativeQueryRef": "Engajamento Médio",
+              "displayName": "Engajamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RH"
+                    }
+                  },
+                  "Property": "Salário Mediano"
+                }
+              },
+              "queryRef": "RH.Salário Mediano",
+              "nativeQueryRef": "Salário Mediano",
+              "displayName": "Salário mediano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RH"
+                    }
+                  },
+                  "Property": "Taxa de Turnover"
+                }
+              },
+              "queryRef": "RH.Taxa de Turnover",
+              "nativeQueryRef": "Taxa de Turnover",
+              "displayName": "Turnover"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "RH"
+                        }
+                      },
+                      "Property": "Cor Atrasos"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "RH.Média de Atrasos (30d)"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "RH"
+                        }
+                      },
+                      "Property": "Cor Texto Turnover"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "RH.Taxa de Turnover"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Desempenho: atrasos, faltas, engajamento e salário'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

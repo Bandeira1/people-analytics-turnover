@@ -1,0 +1,230 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "pa0c4recs0000000004",
+  "position": {
+    "x": 20,
+    "y": 555,
+    "z": 4,
+    "height": 420,
+    "width": 1880,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Recomendações",
+                    "textStyle": {
+                      "fontSize": "19pt",
+                      "color": "#EEF1F5",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#EEF1F5"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1.  ",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4DA3FF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Olhar para a gestão antes do salário: entender o que as equipes com menos saídas fazem diferente e levar para as de maior perda, com entrevistas de desligamento por gestor.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#EEF1F5"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2.  ",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4DA3FF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Rever os canais de recrutamento: investir mais em indicação e no site da empresa e avaliar o retorno de Google Search e CareerBuilder.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#EEF1F5"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3.  ",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4DA3FF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Usar os atrasos como alerta precoce: quem passa a se atrasar tende a cair de desempenho e de engajamento.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#EEF1F5"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4.  ",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4DA3FF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Ligar a remuneração ao desempenho: hoje quem supera a meta ganha o mesmo que quem só atende.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#EEF1F5"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5.  ",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4DA3FF",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Investigar a contratação em massa de 2011 (onboarding, gestor, cargo) para não repetir o padrão.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#EEF1F5"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

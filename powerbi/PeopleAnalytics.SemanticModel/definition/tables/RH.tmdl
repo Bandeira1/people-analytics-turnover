@@ -1,0 +1,254 @@
+table RH
+	lineageTag: b9303ec0-7211-4d8d-a6a0-5d3dce73269b
+
+	measure 'Total Funcionários' = COUNTROWS ( RH )
+		formatString: #,0
+		displayFolder: 1. Headcount
+		lineageTag: a8b6e9f6-fc6d-484c-89c8-5593101d4581
+
+	measure Ativos = CALCULATE ( [Total Funcionários], RH[Termd] = 0 )
+		formatString: #,0
+		displayFolder: 1. Headcount
+		lineageTag: c2ec7b9a-be96-4b1d-b226-a43b7012664d
+
+	measure Desligados = CALCULATE ( [Total Funcionários], RH[Termd] = 1 )
+		formatString: #,0
+		displayFolder: 1. Headcount
+		lineageTag: 19b96061-f887-4f10-becf-84eac2758892
+
+	measure 'Taxa de Turnover' = DIVIDE ( [Desligados], [Total Funcionários] )
+		formatString: 0.0%
+		displayFolder: 2. Turnover
+		lineageTag: 7f6cc53f-0dc5-4093-8638-06fb5f86fc80
+
+	measure 'Saídas Evitáveis' = CALCULATE ( [Total Funcionários], RH[Categoria_Saida] = "Evitável" )
+		formatString: #,0
+		displayFolder: 2. Turnover
+		lineageTag: 62f267aa-52a4-4225-b4bf-9fe65e870bad
+
+	measure 'Taxa de Turnover Evitável' = DIVIDE ( [Saídas Evitáveis], [Total Funcionários] )
+		formatString: 0.0%
+		displayFolder: 2. Turnover
+		lineageTag: b7104cce-64a3-4f89-8c28-ceb9af1eedd8
+
+	/// Das pessoas que saíram, quantas saíram por motivo que a empresa poderia ter evitado
+	measure '% Saídas Evitáveis' = DIVIDE ( [Saídas Evitáveis], [Desligados] )
+		formatString: 0.0%
+		displayFolder: 2. Turnover
+		lineageTag: 87221ac2-fd53-4286-8ac6-ba4889d0415a
+
+	measure 'Taxa de Retenção' = DIVIDE ( [Ativos], [Total Funcionários] )
+		formatString: 0.0%
+		displayFolder: 2. Turnover
+		lineageTag: 9cb660b5-5cd9-440b-b35a-780b8ebed3e1
+
+	measure 'Média de Faltas' = AVERAGE ( RH[Absences] )
+		formatString: 0.0
+		displayFolder: 3. Absenteísmo
+		lineageTag: 56b0804f-5167-499b-ac3f-4890e93514ed
+
+	measure 'Média de Atrasos (30d)' = AVERAGE ( RH[DaysLateLast30] )
+		formatString: 0.0
+		displayFolder: 3. Absenteísmo
+		lineageTag: 3c2fa26d-de9e-4d98-a4e6-5b43d84c10a4
+
+	measure '% Supera a Meta' = DIVIDE ( CALCULATE ( [Total Funcionários], RH[PerformanceScore] = "Exceeds" ), [Total Funcionários] )
+		formatString: 0.0%
+		displayFolder: 4. Desempenho
+		lineageTag: 05f05d47-e74c-4500-9076-ac50a135b316
+
+	measure '% Baixo Desempenho' = DIVIDE ( CALCULATE ( [Total Funcionários], RH[PerformanceScore] IN { "Needs Improvement", "PIP" } ), [Total Funcionários] )
+		formatString: 0.0%
+		displayFolder: 4. Desempenho
+		lineageTag: b3681437-2ef0-48de-a8e0-7a74128575d5
+
+	measure 'Engajamento Médio' = AVERAGE ( RH[EngagementSurvey] )
+		formatString: 0.00
+		displayFolder: 4. Desempenho
+		lineageTag: 97972c25-5044-47a4-a268-cd21fa6d57f4
+
+	measure 'Satisfação Média' = AVERAGE ( RH[EmpSatisfaction] )
+		formatString: 0.00
+		displayFolder: 4. Desempenho
+		lineageTag: 8d68c766-93ec-47dd-ab65-033aae1d2236
+
+	measure 'Tempo Médio de Casa (anos)' = AVERAGE ( RH[Tempo_Casa_Anos] )
+		formatString: 0.0
+		displayFolder: 4. Desempenho
+		lineageTag: 0377f116-da83-4920-8c49-4457d4f5915b
+
+	measure 'Tempo Médio até a Saída (anos)' = CALCULATE ( AVERAGE ( RH[Tempo_Casa_Anos] ), RH[Termd] = 1 )
+		formatString: 0.0
+		displayFolder: 2. Turnover
+		lineageTag: 9bfc9825-c63b-4806-9031-15f00cca06e0
+
+	measure 'Salário Médio' = AVERAGE ( RH[Salary] )
+		formatString: \$#,0
+		displayFolder: 5. Remuneração
+		lineageTag: 0e1937ac-7838-4c20-a7a7-c7660f9c43a3
+
+	/// Mediana: menos distorcida pelos salários de diretoria
+	measure 'Salário Mediano' = MEDIAN ( RH[Salary] )
+		formatString: \$#,0
+		displayFolder: 5. Remuneração
+		lineageTag: 261108c6-9fe3-4dcc-bd3b-37d0184f7971
+
+	measure 'Cor Turnover' = IF ( [Taxa de Turnover] > CALCULATE ( [Taxa de Turnover], ALLSELECTED ( RH ) ), "#4DA3FF", "#4A5367" )
+		displayFolder: 6. Cores
+		lineageTag: 0683ac50-b7c3-43b0-bc8a-8a508f1e6284
+
+		annotation Descricao = Azul quando o turnover está acima da média do que está selecionado
+
+	measure 'Cor Turnover Evitável' = IF ( [Taxa de Turnover Evitável] > CALCULATE ( [Taxa de Turnover Evitável], ALLSELECTED ( RH ) ), "#4DA3FF", "#4A5367" )
+		displayFolder: 6. Cores
+		lineageTag: 647fc572-b560-4926-99b4-d86cd47fb527
+
+		annotation Descricao = Azul quando o turnover evitável está acima da média
+
+	measure 'Cor Texto Turnover' = IF ( [Taxa de Turnover] > CALCULATE ( [Taxa de Turnover], ALLSELECTED ( RH ) ), "#FF7B72", "#EEF1F5" )
+		displayFolder: 6. Cores
+		lineageTag: fcfdf078-7479-4bb4-a062-309f13979ef4
+
+		annotation Descricao = Texto em alerta quando o turnover está acima da média
+
+	measure 'Cor Atrasos' = IF ( [Média de Atrasos (30d)] > 1, "#FF7B72", "#EEF1F5" )
+		displayFolder: 6. Cores
+		lineageTag: 7dd45c62-bec6-44fd-a6c4-8f2b8a1276c9
+
+		annotation Descricao = Texto em alerta quando a média de atrasos passa de 1 dia
+
+	column EmpID
+		dataType: int64
+		lineageTag: a3e0179f-64ad-45c9-a22d-a18c4d86abb0
+		summarizeBy: none
+		sourceColumn: EmpID
+
+	column Employee_Name
+		dataType: string
+		lineageTag: 60616612-8274-47b5-8e75-d22fc4dd549d
+		sourceColumn: Employee_Name
+
+	column Department
+		dataType: string
+		lineageTag: ecfcec1c-f0dc-43e7-82b7-30d4ce60c570
+		sourceColumn: Department
+
+	column Position
+		dataType: string
+		lineageTag: 892732c0-fa33-448c-823e-4a31546cd784
+		sourceColumn: Position
+
+	column ManagerName
+		dataType: string
+		lineageTag: 1924924e-2858-4f27-a7a4-b3f6cd8d14e9
+		sourceColumn: ManagerName
+
+	column RecruitmentSource
+		dataType: string
+		lineageTag: 31453ddd-efcc-4c79-9f24-a2720b4e9101
+		sourceColumn: RecruitmentSource
+
+	column PerformanceScore
+		dataType: string
+		lineageTag: d4280a18-059c-4231-967e-eee431ed666c
+		sourceColumn: PerformanceScore
+
+	column Sex
+		dataType: string
+		lineageTag: bd42117c-ed9f-40aa-a432-d91d1c220195
+		sourceColumn: Sex
+
+	column MaritalDesc
+		dataType: string
+		lineageTag: 86cb8c8a-e38c-4653-8734-b45db98b33f0
+		sourceColumn: MaritalDesc
+
+	column Salary
+		dataType: int64
+		lineageTag: 79fdf4b1-3b43-40f7-83a7-64d931645a4b
+		sourceColumn: Salary
+
+	column Termd
+		dataType: int64
+		lineageTag: ad4339f3-d29e-4621-adf7-f2c8cfd50c76
+		summarizeBy: none
+		sourceColumn: Termd
+
+	column TermReason
+		dataType: string
+		lineageTag: dbcea740-ff35-472e-b4c5-cef1c9bf1044
+		sourceColumn: TermReason
+
+	column Categoria_Saida
+		dataType: string
+		lineageTag: f9a440de-27c4-46df-9d0b-ba1dbf8b750f
+		sourceColumn: Categoria_Saida
+
+	column EmploymentStatus
+		dataType: string
+		lineageTag: 48476347-44b4-4740-9f9d-072e5ec003bc
+		sourceColumn: EmploymentStatus
+
+	column DateofHire
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4160159a-140b-4a61-9b7e-9e68a13d9132
+		sourceColumn: DateofHire
+
+	column DateofTermination
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c39fa566-63d2-40b8-a7bd-fb9000af901d
+		sourceColumn: DateofTermination
+
+	column Ano_Contratacao
+		dataType: int64
+		lineageTag: e4e41241-7e7f-42f7-9b3a-9b29d4a71324
+		summarizeBy: none
+		sourceColumn: Ano_Contratacao
+
+	column Tempo_Casa_Anos
+		dataType: double
+		lineageTag: 531f92be-d5f2-4c92-8f5f-431b2485d2f4
+		sourceColumn: Tempo_Casa_Anos
+
+	column Faixa_Tempo_Casa
+		dataType: string
+		lineageTag: 5f7bbb46-7da3-4800-8f1d-b5c06fdea5b0
+		sourceColumn: Faixa_Tempo_Casa
+
+	column EngagementSurvey
+		dataType: double
+		lineageTag: e809e735-d9b5-4d85-8247-e7b824e4a91a
+		sourceColumn: EngagementSurvey
+
+	column EmpSatisfaction
+		dataType: int64
+		lineageTag: 70690564-ad1f-4acc-90fe-5d0f070c40ec
+		sourceColumn: EmpSatisfaction
+
+	column SpecialProjectsCount
+		dataType: int64
+		lineageTag: 6691af12-2a5b-4049-90ed-5a57ec35e01b
+		sourceColumn: SpecialProjectsCount
+
+	column DaysLateLast30
+		dataType: int64
+		lineageTag: 036323c2-65d1-4757-9603-fb36b814e9a0
+		sourceColumn: DaysLateLast30
+
+	column Absences
+		dataType: int64
+		lineageTag: c23400f6-4af9-457b-8cf2-3632c2704c44
+		sourceColumn: Absences
+
+	partition RH = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\Victor\Desktop\ProjetoRH\hr_tratado.csv"), [Delimiter=",", Columns=24, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"EmpID", Int64.Type}, {"Employee_Name", type text}, {"Department", type text}, {"Position", type text}, {"ManagerName", type text}, {"RecruitmentSource", type text}, {"PerformanceScore", type text}, {"Sex", type text}, {"MaritalDesc", type text}, {"Salary", Int64.Type}, {"Termd", Int64.Type}, {"TermReason", type text}, {"Categoria_Saida", type text}, {"EmploymentStatus", type text}, {"DateofHire", type date}, {"DateofTermination", type date}, {"Ano_Contratacao", Int64.Type}, {"Tempo_Casa_Anos", type number}, {"Faixa_Tempo_Casa", type text}, {"EngagementSurvey", type number}, {"EmpSatisfaction", Int64.Type}, {"SpecialProjectsCount", Int64.Type}, {"DaysLateLast30", Int64.Type}, {"Absences", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

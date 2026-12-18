@@ -1,0 +1,170 @@
+{
+  "name": "People Analytics Escuro",
+  "dataColors": [
+    "#4DA3FF",
+    "#4A5367",
+    "#FF7B72",
+    "#5DCAA5",
+    "#F2A600",
+    "#9887EF",
+    "#EE7FAC",
+    "#00B894"
+  ],
+  "background": "#0C0E14",
+  "foreground": "#EEF1F5",
+  "tableAccent": "#4DA3FF",
+  "textClasses": {
+    "label": {
+      "color": "#9AA3B2"
+    },
+    "title": {
+      "color": "#EEF1F5"
+    },
+    "header": {
+      "color": "#EEF1F5"
+    },
+    "callout": {
+      "color": "#EEF1F5"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 93
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#3A4254"
+              }
+            },
+            "radius": 16
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#EEF1F5"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9AA3B2"
+              }
+            },
+            "showAxisTitle": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9AA3B2"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#2C313B"
+              }
+            },
+            "showAxisTitle": false
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EEF1F5"
+              }
+            }
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0C0E14"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0C0E14"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#9AA3B2"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#EEF1F5"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#EEF1F5"
+              }
+            }
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#3A4254"
+              }
+            },
+            "gridVertical": false
+          }
+        ]
+      }
+    }
+  }
+}
